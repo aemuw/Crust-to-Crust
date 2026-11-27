@@ -1,83 +1,86 @@
 # Crust-to-Crust
 
-2D аркадний раннер на **Godot 4.7.2 .NET / C#**. Гравець керує кубиком, що падає крізь планету: проходить небезпечні біоми, збирає монети, використовує спорядження та намагається дістатися ядра, а потім вилетіти з іншого боку планети.
+A 2D arcade runner built with **Godot 4.7.2 .NET and C#**.
 
-**Технології:** Godot 4.7.2 .NET · C# · .NET 8 · PowerShell
+Control a cube falling through an entire planet: travel across dangerous biomes, collect coins, manage light and temperature, unlock equipment, reach the core, and escape from the other side before starting another loop.
 
-## Особливості
+**Tech stack:** Godot 4.7.2 .NET · C# · .NET 8 · PowerShell
 
-- Нескінченне падіння крізь планету з проходженням ядра, вильотом і новим колом.
-- Чотири зони: базальтовий розлом, кристалічний пояс, магмові тріщини та ядро.
-- Процедурний маршрут із seed: один seed відтворює ті самі ігрові рішення генератора.
-- Перешкоди, попередження про небезпеку, безпечні проходи й різні типи зустрічей.
-- Температура, горіння, вода та термокапсули для охолодження.
-- Ліхтар із напрямком мишкою або правим стіком, обмеженим зарядом і батарейками.
-- Монети, множник ×2, магніт, щит, косметичні сліди й розблоковувані персонажі.
-- Магазин зі спорядженням, косметикою та збереженням прогресу.
-- Пауза з налаштуваннями гучності, тряски, спалахів і режимом економного освітлення.
-- Українська локалізація інтерфейсу.
+## Features
 
-## Запуск
+- Continuous fall through a planet with a core crossing, exit sequence, and repeatable loops.
+- Four biomes: basalt rift, crystal belt, magma fissures, and the planetary core.
+- Seed-based route generation for repeatable gameplay scenarios.
+- Moving hazards, warning signals, safe passages, and different encounter types.
+- Temperature, burning, water, and thermal capsules for cooling.
+- Directional flashlight controlled with the mouse or right stick, with limited charge and batteries.
+- Coins, score multiplier, magnet, shield, cosmetic trails, and unlockable characters.
+- Shop with equipment upgrades, cosmetic skins, and persistent progression.
+- Pause menu with audio, screen-shake, flash, and low-light settings.
+- Ukrainian game interface.
+- Automated smoke-test scenes for key gameplay systems.
 
-1. Встановіть Godot **4.7.2 .NET** та .NET SDK 8.
-2. Відкрийте `crust-to-crust/project.godot` у Godot .NET.
-3. Дочекайтеся імпорту ресурсів.
-4. Зберіть C#-проєкт кнопкою **Build**.
-5. Натисніть **F5**.
+## Run Locally
 
-Для запуску потрібна саме .NET-версія Godot, оскільки логіка гри написана на C#.
+1. Install the **Godot 4.7.2 .NET** build and the .NET 8 SDK.
+2. Open `crust-to-crust/project.godot` in Godot .NET.
+3. Wait for the assets to import.
+4. Build the C# project with the **Build** button.
+5. Press **F5** to run the game.
 
-## Керування
+The project requires the .NET edition of Godot because its gameplay code is written in C#.
 
-| Клавіша / пристрій | Дія |
+## Controls
+
+| Input | Action |
 |---|---|
-| A / D або ← / → | Рух |
-| Миша | Напрямок ліхтаря |
-| Ліва кнопка миші / Y на геймпаді | Увімкнути або вимкнути ліхтар |
-| Правий стік | Напрямок ліхтаря |
-| Esc / Start | Пауза |
-| A на геймпаді | Підтвердити вибір |
-| B на геймпаді | Повернутися з магазину |
+| A / D or Left / Right arrows | Move |
+| Mouse | Aim the flashlight |
+| Left mouse button / Y on gamepad | Toggle the flashlight |
+| Right stick | Aim the flashlight |
+| Esc / Start | Pause |
+| A on gamepad | Confirm selection |
+| B on gamepad | Return from the shop |
 
-## Автоматизовані перевірки
+## Automated Checks
 
-У проєкті є smoke-сцени для перевірки основного циклу, меню, прогресії, магазину, освітлення, перешкод, переходів між біомами та повторюваних маршрутів.
+The project contains smoke-test scenes for the core loop, menus, progression, shop, lighting, hazards, biome transitions, and repeatable seeded routes.
 
-Запуск:
+Run the test suite with:
 
 ```powershell
-.\crust-to-crust\Tools\Run-Smoke.ps1 -Godot "ШЛЯХ_ДО_GODOT.exe"
+.\crust-to-crust\Tools\Run-Smoke.ps1 -Godot "PATH_TO_GODOT.exe"
 ```
 
-Скрипт запускає smoke-сцени та відновлює файл збереження після нормального завершення перевірок. Деякі сцени можуть створювати тестові рекорди або додавати монети до тестового збереження.
+The script restores the save file after a normal test run. Some gameplay smoke scenes may create test records or add coins to the test save.
 
-## Структура
+## Project Structure
 
 ```text
 crust-to-crust/
-├── Scenes/          # Ігрові сцени, меню та інтерфейс
-├── Scripts/         # Логіка гри на C#
-├── Textures/        # Графіка та візуальні ресурси
-├── Audio/           # Звуки й музика
-├── Tools/           # Smoke-сцени та скрипти перевірки
-└── project.godot    # Конфігурація Godot
+├── Scenes/          # Gameplay scenes, menus, and UI
+├── Scripts/         # C# gameplay code
+├── Textures/        # Art and visual resources
+├── Audio/           # Sound effects and music
+├── Tools/           # Smoke-test scenes and test scripts
+└── project.godot    # Godot project configuration
 ```
 
 ## Roadmap
 
 ### Completed
 
-- [x] Основний цикл падіння, проходження ядра та нового кола.
-- [x] Біоми, освітлення, температура, вода й небезпечні перешкоди.
-- [x] Магазин, спорядження, косметика та збереження прогресу.
-- [x] Seed-маршрути, навчання, пауза й налаштування доступності.
-- [x] Автоматизовані smoke-перевірки ключових систем.
+- [x] Core falling loop: descend through the planet, pass the core, exit on the other side, and begin a new loop.
+- [x] Multiple biomes, hazards, lighting, temperature, cooling mechanics, and environmental transitions.
+- [x] Shop, equipment upgrades, unlockable characters, cosmetic skins, and persistent progression.
+- [x] Seed-based routes, tutorial, pause menu, accessibility settings, and Ukrainian interface localisation.
+- [x] Automated smoke-test scenes for core gameplay, progression, menus, lighting, obstacles, and repeatable routes.
 
 ### Planned
 
-- [ ] Провести живі playtest-сесії та скоригувати темп, складність і ціни.
-- [ ] Перевірити гру з фізичним геймпадом.
-- [ ] Виміряти FPS на слабших пристроях і оптимізувати проблемні сцени.
-- [ ] Додати нові варіанти маршрутів між біомами.
-- [ ] Додати короткі випробування на точність із нагородами.
-- [ ] Додати GIF або коротке відео геймплею в початок README.
+- [ ] Run live playtests and adjust pacing, difficulty, economy, and reward balance.
+- [ ] Test physical gamepad controls.
+- [ ] Profile performance on lower-end hardware and optimise demanding scenes.
+- [ ] Add more route variations between biomes.
+- [ ] Add short precision challenges with rewards.
+- [ ] Add gameplay screenshots, a GIF, or a short video to this README.
