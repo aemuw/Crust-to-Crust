@@ -1,5 +1,10 @@
 # Crust-to-Crust
 
+![Godot](https://img.shields.io/badge/Godot-4.7.2-478CBF?logo=godotengine&logoColor=white)
+![C%23](https://img.shields.io/badge/C%23-239120?logo=csharp&logoColor=white)
+![.NET](https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet)
+![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?logo=powershell&logoColor=white)
+
 A 2D arcade runner built with **Godot 4.7.2 .NET and C#**.
 
 Control a cube falling through an entire planet: travel across dangerous biomes, collect coins, manage light and temperature, unlock equipment, reach the core, and escape from the other side before starting another loop.
